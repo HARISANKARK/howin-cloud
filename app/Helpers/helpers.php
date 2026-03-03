@@ -8,7 +8,7 @@ if (!function_exists('authUserId')) {
     {
         $id = Auth::user()->id;
         return $id;
-    }
+    } 
 }
 
 if (!function_exists('formatDate')) {
