@@ -14,6 +14,8 @@ class Task extends BaseModel
 
     protected static function booted()
     {
+        parent::booted();
+        
         // Show only own tasks for worker
         static::addGlobalScope('worker_tasks', function ($query) {
             if (auth()->check() && auth()->user()->hasRole('worker')) {

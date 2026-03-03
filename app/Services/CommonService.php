@@ -7,9 +7,6 @@ class CommonService
 {
     public function activityLog($action, $model, $message, $data = null)
     {
-        $yard_role_id = $this->GetYardId();
-        $role_id = $yard_role_id[0];
-        
         DB::table('activity_logs')->insert([
             'action' => $action,
             'model'  => $model,

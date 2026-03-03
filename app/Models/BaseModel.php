@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\DB;
-use App\Services\CommonServices;
+use App\Services\CommonService;
 
 class BaseModel extends Model
 {
@@ -55,7 +55,7 @@ class BaseModel extends Model
     {
         static::created(function ($model) {
             $data = $model->mapFk($model->toArray());
-            app(CommonServices::class)->activityLog(
+            app(CommonService::class)->activityLog(
                 'Create', class_basename($model), 'Record created', $data
             );
         });
@@ -63,7 +63,7 @@ class BaseModel extends Model
         static::updated(function ($model) {
             $old = $model->mapFk($model->getOriginal());
             $new = $model->mapFk($model->getChanges());
-            app(CommonServices::class)->activityLog(
+            app(CommonService::class)->activityLog(
                 'Update', class_basename($model), 'Record updated',
                 ['old' => $old, 'new' => $new]
             );
@@ -71,7 +71,7 @@ class BaseModel extends Model
 
         static::deleted(function ($model) {
             $data = $model->mapFk($model->toArray());
-            app(CommonServices::class)->activityLog(
+            app(CommonService::class)->activityLog(
                 'Delete', class_basename($model), 'Record deleted', $data
             );
         });
